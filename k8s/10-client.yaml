@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: client
+  namespace: fastkart
+  labels:
+    app: client
+    app.kubernetes.io/part-of: fastkart-ecommerce
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: client
+  template:
+    metadata:
+      labels:
+        app: client
+        app.kubernetes.io/part-of: fastkart-ecommerce
+    spec:
+      containers:
+        - name: client
+          image: maheshkumars772/fastkart-client:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 80
+          envFrom:
+            - configMapRef:
+                name: fastkart-config
+          resources:
+            requests:
+              cpu: 25m
+              memory: 48Mi
+            limits:
+              cpu: 150m
+              memory: 128Mi
+          readinessProbe:
+            httpGet:
+              path: /nginx-health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /nginx-health
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            timeoutSeconds: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: client
+  namespace: fastkart
+  labels:
+    app: client
+    app.kubernetes.io/part-of: fastkart-ecommerce
+spec:
+  type: NodePort
+  selector:
+    app: client
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      nodePort: 30080

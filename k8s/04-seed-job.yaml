@@ -1,0 +1,39 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fastkart-db-seed
+  namespace: fastkart
+  labels:
+    app: fastkart-db-seed
+    app.kubernetes.io/part-of: fastkart-ecommerce
+spec:
+  backoffLimit: 3
+  ttlSecondsAfterFinished: 600
+  template:
+    metadata:
+      labels:
+        app: fastkart-db-seed
+    spec:
+      restartPolicy: OnFailure
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+      containers:
+        - name: db-seed
+          image: maheshkumars772/fastkart-catalog-service:latest
+          imagePullPolicy: IfNotPresent
+          command: ["node", "src/scripts/seed.js"]
+          envFrom:
+            - configMapRef:
+                name: fastkart-config
+            - secretRef:
+                name: fastkart-secret
+          securityContext:
+            allowPrivilegeEscalation: false
+          resources:
+            requests:
+              cpu: 50m
+              memory: 96Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
