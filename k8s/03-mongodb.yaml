@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: mongodb
-          image: mongo:7
+          image: mongo:4.4
           imagePullPolicy: IfNotPresent
           ports:
             - name: mongodb
@@ -52,7 +52,7 @@ spec:
           readinessProbe:
             exec:
               command:
-                - mongosh
+                - mongo
                 - --quiet
                 - --eval
                 - "db.adminCommand('ping').ok"
@@ -63,7 +63,7 @@ spec:
           livenessProbe:
             exec:
               command:
-                - mongosh
+                - mongo
                 - --quiet
                 - --eval
                 - "db.adminCommand('ping').ok"
