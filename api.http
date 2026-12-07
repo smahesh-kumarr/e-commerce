@@ -1,0 +1,175 @@
+@baseUrl = http://localhost:5000
+@apiUrl = {{baseUrl}}/api/v1
+@token = replace_with_jwt_token
+@productId = replace_with_product_id
+@orderId = replace_with_order_id
+
+### 1. Health Check (Liveness)
+GET {{baseUrl}}/health
+
+### 2. Readiness Check (DB Connection)
+GET {{baseUrl}}/ready
+
+### 3. Auth - Register User
+POST {{apiUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Alex Rivera",
+  "email": "alex@example.com",
+  "password": "Password@123"
+}
+
+### 4. Auth - Login (Demo User)
+POST {{apiUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@demo.com",
+  "password": "User@123"
+}
+
+### 5. Auth - Login (Demo Admin)
+POST {{apiUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@demo.com",
+  "password": "Admin@123"
+}
+
+### 6. Auth - Current User Profile
+GET {{apiUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+### 7. Catalog - List Products (Search, Category, Sort, Pagination)
+GET {{apiUrl}}/products?category=electronics&sort=price_asc&page=1&limit=12
+
+### 8. Catalog - Get Product by ID
+GET {{apiUrl}}/products/{{productId}}
+
+### 9. Catalog - Admin Create Product
+POST {{apiUrl}}/products
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Minimal Studio Monitor Stand",
+  "description": "CNC anodized aluminum monitor riser with hidden cable channel.",
+  "price": 129,
+  "category": "home",
+  "image": "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=900&q=80",
+  "stock": 20
+}
+
+### 10. Catalog - Admin Update Product
+PUT {{apiUrl}}/products/{{productId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "price": 119,
+  "stock": 25
+}
+
+### 11. Catalog - Admin Delete Product
+DELETE {{apiUrl}}/products/{{productId}}
+Authorization: Bearer {{token}}
+
+### 12. Cart - Get My Cart
+GET {{apiUrl}}/cart
+Authorization: Bearer {{token}}
+
+### 13. Cart - Add Item
+POST {{apiUrl}}/cart/items
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "productId": "{{productId}}",
+  "quantity": 2
+}
+
+### 14. Cart - Update Item Quantity
+PATCH {{apiUrl}}/cart/items/{{productId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "quantity": 3
+}
+
+### 15. Cart - Remove Item
+DELETE {{apiUrl}}/cart/items/{{productId}}
+Authorization: Bearer {{token}}
+
+### 16. Cart - Clear Cart
+DELETE {{apiUrl}}/cart
+Authorization: Bearer {{token}}
+
+### 17. Orders - Create Order from Cart (Idempotent)
+POST {{apiUrl}}/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Idempotency-Key: order-demo-key-001
+
+{
+  "shippingAddress": {
+    "fullName": "Jordan Taylor",
+    "street": "742 Evergreen Terrace",
+    "city": "San Francisco",
+    "state": "CA",
+    "postalCode": "94107",
+    "country": "United States"
+  }
+}
+
+### 18. Orders - List My Orders
+GET {{apiUrl}}/orders
+Authorization: Bearer {{token}}
+
+### 19. Orders - Get Order Detail
+GET {{apiUrl}}/orders/{{orderId}}
+Authorization: Bearer {{token}}
+
+### 20. Orders - Admin List All Orders
+GET {{apiUrl}}/orders/admin/all
+Authorization: Bearer {{token}}
+
+### 21. Orders - Admin Update Status
+PATCH {{apiUrl}}/orders/{{orderId}}/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "SHIPPED",
+  "note": "Dispatched via Express Courier"
+}
+
+### 22. Payments - Simulate Payment (Always Succeeds: 4242 4242 4242 4242)
+POST {{apiUrl}}/payments/simulate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Idempotency-Key: pay-demo-key-001
+
+{
+  "orderId": "{{orderId}}",
+  "cardholderName": "Jordan Taylor",
+  "cardNumber": "4242 4242 4242 4242",
+  "expiry": "12/28",
+  "cvc": "424"
+}
+
+### 23. Payments - Simulate Payment (Always Fails: 4000 0000 0000 0002)
+POST {{apiUrl}}/payments/simulate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Idempotency-Key: pay-demo-key-002
+
+{
+  "orderId": "{{orderId}}",
+  "cardholderName": "Jordan Taylor",
+  "cardNumber": "4000 0000 0000 0002",
+  "expiry": "12/28",
+  "cvc": "424"
+}

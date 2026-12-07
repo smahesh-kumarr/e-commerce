@@ -1,0 +1,32 @@
+# Stage 1: Install production dependencies
+FROM node:20-alpine AS deps
+
+WORKDIR /app
+
+RUN apk add --no-cache python3 make g++
+
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+
+# Stage 2: Minimal runtime for Catalog Service
+FROM node:20-alpine AS runtime
+
+WORKDIR /app
+
+ENV NODE_ENV=production \
+    SERVICE_NAME=catalog-service \
+    PORT=5002
+
+COPY --from=deps /app/node_modules ./node_modules
+COPY package.json ./
+COPY src ./src
+
+RUN chown -R node:node /app
+USER node
+
+EXPOSE 5002
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+  CMD node -e "fetch('http://127.0.0.1:' + (process.env.PORT || 5002) + '/health').then(r => { if (!r.ok) process.exit(1); }).catch(() => process.exit(1));"
+
+CMD ["node", "src/server.js"]
