@@ -15,7 +15,7 @@ import PageTransition from '../components/PageTransition';
 import StatusBadge from '../components/StatusBadge';
 import QrPaymentPanel from '../components/QrPaymentPanel';
 import { orderApi } from '../services/api';
-import { formatCurrency, formatCardNumberInput, formatExpiryInput } from '../utils/format';
+import { formatCurrency, formatCardNumberInput, formatExpiryInput, generateUuid } from '../utils/format';
 
 export default function OrderSuccessPage() {
   const { id } = useParams();
@@ -72,7 +72,7 @@ export default function OrderSuccessPage() {
       state: {
         existingOrderId: order.id,
         paymentDetails,
-        paymentIdempotencyKey: `pay-retry-${crypto.randomUUID()}`,
+        paymentIdempotencyKey: `pay-retry-${generateUuid()}`,
       },
     });
   };

@@ -16,7 +16,7 @@ import PageTransition from '../components/PageTransition';
 import QrPaymentPanel from '../components/QrPaymentPanel';
 import { useCartStore } from '../store/useCartStore';
 import { useAuthStore } from '../store/useAuthStore';
-import { formatCurrency, formatCardNumberInput, formatExpiryInput } from '../utils/format';
+import { formatCurrency, formatCardNumberInput, formatExpiryInput, generateUuid } from '../utils/format';
 
 const STEPS = [
   { id: 1, label: 'Address', icon: MapPin },
@@ -117,8 +117,8 @@ export default function CheckoutPage() {
   };
 
   const handlePlaceOrder = () => {
-    const orderIdempotencyKey = `ord-${crypto.randomUUID()}`;
-    const paymentIdempotencyKey = `pay-${crypto.randomUUID()}`;
+    const orderIdempotencyKey = `ord-${generateUuid()}`;
+    const paymentIdempotencyKey = `pay-${generateUuid()}`;
 
     const paymentDetails =
       paymentMethod === 'QR'
