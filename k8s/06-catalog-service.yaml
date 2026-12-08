@@ -27,7 +27,7 @@ spec:
         runAsUser: 1000
       containers:
         - name: catalog-service
-          image: maheshkumars772/fastkart-catalog-service:latest
+          image: sreejagg/fastkart-catalog-service:latest
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

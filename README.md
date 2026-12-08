@@ -30,12 +30,12 @@ E_commerce/
 ## Phase I — Docker (Build & Push Images)
 
 ### Images Built (6 Total)
-1. `maheshkumars772/fastkart-client:latest` — Frontend website (port `80`)
-2. `maheshkumars772/fastkart-auth-service:latest` — Login & Signup (port `5001`)
-3. `maheshkumars772/fastkart-catalog-service:latest` — Products list (port `5002`)
-4. `maheshkumars772/fastkart-cart-service:latest` — Shopping bag (port `5003`)
-5. `maheshkumars772/fastkart-order-service:latest` — Orders (port `5004`)
-6. `maheshkumars772/fastkart-payment-service:latest` — Card & QR payments (port `5005`)
+1. `sreejagg/fastkart-client:latest` — Frontend website (port `80`)
+2. `sreejagg/fastkart-auth-service:latest` — Login & Signup (port `5001`)
+3. `sreejagg/fastkart-catalog-service:latest` — Products list (port `5002`)
+4. `sreejagg/fastkart-cart-service:latest` — Shopping bag (port `5003`)
+5. `sreejagg/fastkart-order-service:latest` — Orders (port `5004`)
+6. `sreejagg/fastkart-payment-service:latest` — Card & QR payments (port `5005`)
 
 ### Run the Build Script (on Ubuntu VM)
 
@@ -67,7 +67,7 @@ chmod +x scripts/build-images.sh
 
    Or update all of them in one command:
    ```bash
-   sed -i 's|maheshkumars772/|YOUR_DOCKERHUB_USERNAME/|g' k8s/*.yaml
+   sed -i 's|sreejagg/|YOUR_DOCKERHUB_USERNAME/|g' k8s/*.yaml
    sed -i 's|:latest|:v1|g' k8s/*.yaml
    ```
 

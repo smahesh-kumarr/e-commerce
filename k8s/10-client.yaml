@@ -24,7 +24,7 @@ spec:
     spec:
       containers:
         - name: client
-          image: maheshkumars772/fastkart-client:latest
+          image: sreejagg/fastkart-client:latest
           imagePullPolicy: Always
           ports:
             - name: http

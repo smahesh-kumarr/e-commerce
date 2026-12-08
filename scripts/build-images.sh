@@ -15,7 +15,7 @@ ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
 IMAGE_PREFIX="${IMAGE_PREFIX:-fastkart}"
 IMAGE_TAG="${IMAGE_TAG:-latest}"
-DOCKERHUB_USER="${DOCKERHUB_USER:-maheshkumars772}"
+DOCKERHUB_USER="${DOCKERHUB_USER:-sreejagg}"
 VITE_API_URL="${VITE_API_URL:-/api/v1}"
 PUSH_IMAGES="${PUSH_IMAGES:-false}"
 RUNTIME_TARGET="none"
@@ -28,7 +28,7 @@ Usage: $(basename "$0") [options]
 
 Options:
   -p, --prefix <prefix>          Local image prefix (default: fastkart)
-  -u, --dockerhub-user <user>    Docker Hub username for tagging/pushing (default: maheshkumars772)
+  -u, --dockerhub-user <user>    Docker Hub username for tagging/pushing (default: sreejagg)
   -t, --tag <tag>                Image tag (default: latest)
   --api-url <url>                Frontend VITE_API_URL build arg (default: /api/v1)
   --push                         Login to Docker Hub and push tagged images

@@ -27,7 +27,7 @@ spec:
         runAsUser: 1000
       containers:
         - name: payment-service
-          image: maheshkumars772/fastkart-payment-service:latest
+          image: sreejagg/fastkart-payment-service:latest
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

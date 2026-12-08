@@ -20,7 +20,7 @@ spec:
         runAsUser: 1000
       containers:
         - name: db-seed
-          image: maheshkumars772/fastkart-catalog-service:latest
+          image: sreejagg/fastkart-catalog-service:latest
           imagePullPolicy: IfNotPresent
           command: ["node", "src/scripts/seed.js"]
           envFrom:

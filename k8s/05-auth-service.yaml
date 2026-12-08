@@ -27,7 +27,7 @@ spec:
         runAsUser: 1000
       containers:
         - name: auth-service
-          image: maheshkumars772/fastkart-auth-service:latest
+          image: sreejagg/fastkart-auth-service:latest
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
